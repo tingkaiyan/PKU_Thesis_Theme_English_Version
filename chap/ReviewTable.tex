@@ -1,0 +1,60 @@
+% 导言区需要：
+% \usepackage{array}
+
+\thispagestyle{empty}
+\renewcommand\arraystretch{1.2}
+
+\begin{center}
+{\heiti\zihao{3} 北京大学本科毕业论文导师评阅表}
+\end{center}
+
+\begin{table}[H]
+	\centering
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{6pt}
+
+    \begin{tabular}{
+        |>{\raggedright\arraybackslash}p{6.5em}
+        |>{\raggedright\arraybackslash}p{10em}
+        |>{\raggedright\arraybackslash}p{6.5em}
+        |>{\raggedright\arraybackslash}p{10em}|
+    }
+    \hline
+    学生姓名 & 颜廷恺 & 学号 & 2200011481 \\
+    \hline
+
+    院系 & 数学科学学院 & 专业 & 统计学 \\
+    \hline
+
+    指导教师 & 吕凯风 & 职称 & 助理教授 \\
+    \hline
+
+    毕业论文题目 &
+    \multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr26.5em+4\tabcolsep+2\arrayrulewidth\relax}|}{
+    更大的数据集可以重复更多重复使用：线性回归中多轮次缩放规律的理论分析
+    } \\
+    \hline
+
+    \multicolumn{1}{|>{\centering\arraybackslash}m{6.5em}|}{导师评语} &
+    \multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr26.5em+4\tabcolsep+2\arrayrulewidth\relax}|}{%
+        \begin{minipage}[t][38em][t]{\linewidth}
+        \noindent
+        （包括但不限于对论文选题意义、行文逻辑、专业素养、学术规范以及是否符合培养方案目标等方面评价）
+
+        \vfill
+
+        \noindent
+        \makebox[\linewidth][r]{%
+            导师签名：\hspace{4.5em}
+            \quad
+            \hspace{1.8em}年\hspace{1.5em}月\hspace{1.5em}日
+        }
+
+        \vspace*{2em}
+        \end{minipage}
+    } \\
+    \hline
+    \end{tabular}
+\end{table}
+
+\renewcommand\arraystretch{1}

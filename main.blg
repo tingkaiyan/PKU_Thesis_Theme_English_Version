@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[1] Config.pm:310> INFO - Logfile is 'main.blg'
+[269] biber-MSWIN64:340> INFO - === 
+[349] Biber.pm:419> INFO - Reading 'main.bcf'
+[782] Biber.pm:979> INFO - Found 61 citekeys in bib section 0
+[820] Biber.pm:4419> INFO - Processing section 0
+[850] Biber.pm:4610> INFO - Looking for bibtex file 'ref.bib' for section 0
+[960] bibtex.pm:1713> INFO - LaTeX decoding ...
+[1286] bibtex.pm:1519> INFO - Found BibTeX data source 'ref.bib'
+[4631] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[4631] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[4650] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
+[4650] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[4816] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[5239] bbl.pm:763> INFO - Output to main.bbl

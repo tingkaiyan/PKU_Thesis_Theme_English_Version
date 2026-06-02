@@ -1,0 +1,183 @@
+%\section{Additional Related Works}
+% \paragraph{Data Reuse in Synthetic Setting.} Besides the real-world LLM pre-training regime, many works also reported the improvement of data reusing under synthetic settings empirically~\citep{charton2024emergent,kazdan2024collapse} or theoretically~\citep{zucchet2025emergence,dandi2024benefitsreusingbatchesgradient,arnaboldi2025repetitaiuvantdatarepetition}. 
+
+\begin{comment}
+\paragraph{Empirical Findings on Scaling Laws.} Scaling laws reveal the relationships between large-scale model training loss and various factors such as model size, data size, and compute budget. These laws were initially observed by \citet{hestness2017deep}, but gained significant influence through the work of \citet{kaplan2020scaling}, and the proposed scaling laws are used to select configurations for training large language models \citep{hoffmann2022training,bi2024deepseek}.
+
+\haodong{the summary above is weird}
+% , and have since been further developed in a series of studies \citep{henighan2020scaling, hoffmann2022training, zhai2022scaling, kadra2023power, aghajanyan2023scaling, muennighoff2023scaling, bi2024deepseek, shuai2024scaling, kumar2024scaling, tissue2024scaling, luo2025multi}. %Notably, \citet{hoffmann2022training} introduced the Chinchilla Law, which proposes an optimal scaling strategy under a fixed compute budget. Additionally, \citet{tissue2024scaling} and \citet{luo2025multi} explored scaling laws with learning rate schedules (LRSs) based on empirical observations. 
+% Among them, \citet{henighan2020scaling} studied scaling laws in four specific tasks. \citet{zhai2022scaling} analyzed scaling laws in Vision Transformers. \citet{kadra2023power} focused on scaling laws in Bayesian optimization. \citet{aghajanyan2023scaling} reported new mixed-modal scaling laws.. \citet{shuai2024scaling} studied how batch size affect scaling laws on model size and training data amount. \citet{kumar2024scaling} devised scaling laws for precision. \citet{tissue2024scaling,luo2025multi} investigated scaling laws with learning rate schedule.
+Since then, extensive research has been conducted to study scaling laws under various scenarios, such as Autoregressive generative modeling \citep{henighan2020scaling}, vision transformers \citep{zhai2022scaling}, and multimodal settings \citep{aghajanyan2023scaling}. 
+
+\tingkai{Reorganize the descriptions of these papers. e.g. in specific tasks vs Bayesian} 
+
+In addition, a few other studies examined the factors that influence scaling behavior, such as training epochs \citep{muennighoff2023scaling}, batch size \citep{shuai2024scaling}, numerical precision \citep{kumar2024scaling}, and learning rate schedule \citep{tissue2024scaling,luo2025multi}.
+Notably, \citet{muennighoff2023scaling} further refined these models by incorporating the number of training epochs into a more complex scaling law, which empirically describes the effect of data reuse. In this work, we provide a theoretical analysis of how the effective reuse rate $E(K,N)$ relies on the epoch number $K$ and fresh data size $N$, highlighting the role of $N$ in the scaling behavior of $E(K,N)$, a factor that was overlooked in \citet{muennighoff2023scaling}. 
+
+\end{comment}
+
+\paragraph{Empirical Findings on Scaling Laws.}
+% Scaling laws reveal the relationships between large-scale model training loss and various factors such as model size, data size, and compute budget. These laws were initially observed by \citet{hestness2017deep}, but gained significant influence through the work of \citet{kaplan2020scaling}, and the proposed scaling laws are used to select configurations for training large language models \citep{hoffmann2022training}.
+Scaling laws characterize how the one-pass training loss of large-scale models scales with factors such as model size, dataset size, and compute budget. They were first identified by \citet{hestness2017deep} and were later popularized and systematically quantified by \citet{kaplan2020scaling}. These scaling laws are now commonly used to guide the design and training configurations of large language models \citep{hoffmann2022training}.
+Building on this line of work, \citet{muennighoff2023scaling} incorporated the number of training epochs into a more general scaling law, empirically modeling the effect of data reuse. In this work, we provide a multi-epoch scaling law for linear regression.
+% theoretical analysis of how the effective reuse rate $E(K,N)$ depends on the number of epochs $K$ and the amount of fresh data $N$. Our analysis highlights the role of $N$ in the scaling behavior of $E(K,N)$, a factor that was not explicitly accounted for in \citet{muennighoff2023scaling}.
+
+%\haodong{the summary above is weird}
+% , and have since been further developed in a series of studies \citep{henighan2020scaling, hoffmann2022training, zhai2022scaling, kadra2023power, aghajanyan2023scaling, muennighoff2023scaling, bi2024deepseek, shuai2024scaling, kumar2024scaling, tissue2024scaling, luo2025multi}. %Notably, \citet{hoffmann2022training} introduced the Chinchilla Law, which proposes an optimal scaling strategy under a fixed compute budget. Additionally, \citet{tissue2024scaling} and \citet{luo2025multi} explored scaling laws with learning rate schedules (LRSs) based on empirical observations. 
+% Among them, \citet{henighan2020scaling} studied scaling laws in four specific tasks. \citet{zhai2022scaling} analyzed scaling laws in Vision Transformers. \citet{kadra2023power} focused on scaling laws in Bayesian optimization. \citet{aghajanyan2023scaling} reported new mixed-modal scaling laws.. \citet{shuai2024scaling} studied how batch size affect scaling laws on model size and training data amount. \citet{kumar2024scaling} devised scaling laws for precision. \citet{tissue2024scaling,luo2025multi} investigated scaling laws with learning rate schedule.
+% Since then, extensive research has been conducted to study scaling laws under various scenarios, such as Autoregressive generative modeling \citep{henighan2020scaling}, vision transformers \citep{zhai2022scaling}, and multimodal settings \citep{aghajanyan2023scaling}. 
+
+%\tingkai{Reorganize the descriptions of these papers. e.g. in specific tasks vs Bayesian} 
+
+%In addition, a few other studies examined the factors that influence scaling behavior, such as training epochs \citep{muennighoff2023scaling}, batch size \citep{shuai2024scaling}, numerical precision \citep{kumar2024scaling}, and learning rate schedule \citep{tissue2024scaling,luo2025multi}.
+% Notably, \citet{muennighoff2023scaling} further refined these models by incorporating the number of training epochs into a more complex scaling law, which empirically describes the effect of data reuse. In this work, we provide a theoretical analysis of how the effective reuse rate $E(K,N)$ relies on the epoch number $K$ and fresh data size $N$, highlighting the role of $N$ in the scaling behavior of $E(K,N)$, a factor that was overlooked in \citet{muennighoff2023scaling}. 
+
+% \paragraph{Theory of Scaling laws.}
+% There are many existing works that interpreted the mechanism behind the scaling laws ... . \citet{sharma2020neuralscalinglawdimension} considered a toy model and showed that $\cL \propto \frac{1}{N^{\frac{4}{d}}}$, where $d$ is the intrinsic dimension. \citet{Bahri_2024} and \citet{bordelon2024dynamicalmodelneuralscaling} both analyzed a linear teacher-student model setting with a power-decay parameter prior. They proposed theories for scaling laws based on statistical heruistics. \citet{bordelon2025featurelearningimproveneural} developed a solvable model of neural scaling laws and defined regimes according to task difficulties. Meanwhile, other works considered more complicated settings and gave more rigorous mathematical proofs. \citet{jain2024scalinglawslearningreal} studied how data from other sources affect the test error of models and their scaling laws. \citet{paquette202543phasescomputeoptimalneural} identified different phases for a PLRF model in the compute-limited, infinite-data scaling law regime, and they discovered different scaling exponents in different phases. \citet{lin2024scaling} proved a scaling law using a PLRF model with an online SGD scheme with a geometrically decaying stepsize non-asymptotically. However, these scaling law papers failed to consider the impact of data reuse. In contrast, we proved matching upper and lower risk bounds in two settings for multi-epoch training.
+% \paragraph{Theory of Multi-Pass SGD.}
+% Shuffling is a common practice in machine learning, however, theoretical literature on SGD with shuffling is limited. 
+
+%\haodong{emphasize that the linear regression setting is attracting more and more interest}
+% \paragraph{Theoretical Explanations for Scaling Laws.} A series of studies \citep{sharma2020neuralscalinglawdimension,hutter2021learning,maloney2022solvable,wei2022more,jain2024scalinglawslearningreal,michaud2024quantization,nam2024exactly,atanasov2024scaling,dohmatob2024tale,bahri2024explaining,bordelon2024dynamical,lin2024scaling,paquette202543phasescomputeoptimalneural,bordelon2024feature,zhang2024does,ferbach2025dimension,li2025fsl} have sought to theoretically explain scaling laws from various perspectives. Among these, recent works \citep{bordelon2024dynamical,paquette202543phasescomputeoptimalneural,lin2024scaling,bordelon2024feature} have analyzed scaling laws by tracking the training dynamics of SGD through linear regression setup. Specifically, \citet{bordelon2024dynamical} investigated a full-batch gradient flow setup, while \citet{paquette202543phasescomputeoptimalneural} and \citet{bordelon2024feature} focused on online SGD with a sufficiently small constant learning rate. Additionally, \citet{lin2024scaling} studied a geometric decaying learning rate schedule (LRS) \citep{ge2019step,wu2022iterateriskboundssgd}. Recently, \citet{li2025fsl} proposed a functional scaling law that characterizes the loss dynamics for general LRSs. However, these scaling law studies did not account for the impact of data reuse. In contrast, our work examines the scaling behavior of multi-epoch SGD training within the context of a linear regression setup. 
+
+\paragraph{Theoretical Explanations for Scaling Laws.} A series of studies
+% \citep{sharma2020neuralscalinglawdimension,hutter2021learning,maloney2022solvable,wei2022more,jain2024scalinglawslearningreal,michaud2024quantization,nam2024exactly,atanasov2024scaling,dohmatob2024tale,bahri2024explaining,bordelon2024dynamical,lin2024scaling,paquette202543phasescomputeoptimalneural,bordelon2024feature,zhang2024does,ferbach2025dimension,li2025fsl} 
+have sought to theoretically explain the scaling behaviors for the large language model training. 
+% Early works mostly focused on the scaling behavior between training loss and dataset size 
+Early works provide theoretical insights in simplified settings, such as regression on a data manifold with fixed intrinsic dimension~\citep{sharma2020neuralscalinglawdimension} or memorization of Zipf-distributed data~\citep{hutter2021learning,li2026muon}.
+\citet{maloney2022solvable} and \citet{bahri2024explaining} further showed how scaling laws can arise from random feature models when trained to their global optima, but without analyzing the underlying training dynamics.
+%\citep{sharma2020neuralscalinglawdimension,hutter2021learning,}
+%, bahri2024explaining} mostly focused on the scaling laws induced by the mismatch between the loss minimizer and the data-generating mechanism.
+% while later works incorporated model size into their loss expressions 
+% \citep{maloney2022solvable, bahri2024explaining}. 
+% Nevertheless, the scaling exponents of dataset size and model size are the same. 
+Another line of work \citep{bordelon2024dynamical,bordelon2024feature,lin2024scaling,paquette202543phasescomputeoptimalneural,wei2022more,jain2024scalinglawslearningreal,
+atanasov2024scaling,li2025functional,wang2026fast} have analyzed scaling laws by tracking the one-pass training dynamics of SGD using a linear model. Among them, 
+% \citet{sharma2020neuralscalinglawdimension} proposed a toy model and attributed the neural scaling law to the dimension of the data manifold. \citet{hutter2021learning} centered on a classification problem which can exhibit learning curves for arbitrary power. 
+\citet{bordelon2024dynamical} studied how the loss varies with sample size, model size and training steps. They proved that in the asymptotic regime where any two of these quantities tend to infinity following a proportional limit, the loss exhibits a power-law decay with respect to the remaining one. 
+% \citet{bordelon2024feature} studied how feature learning could inprove neural scaling laws in hard tasks.
+\citet{lin2024scaling} recovered the power law under an infinite dimension linear regression setup, and explained the mismatch between neural scaling laws and traditional statistical learning theory. 
+\citet{paquette202543phasescomputeoptimalneural} identified 4 phases (+3 subphases) on a random feature model with power-law data, and derived their scaling laws respectively. 
+% studied a geometric decaying learning rate schedule (LRS) \citep{ge2019step,wu2022iterateriskboundssgd}. 
+By comparison, our work studies how multi-epoch training reshapes these scaling laws in a linear regression setup.
+
+
+%studies the scaling behavior of multi-epoch SGD training 
+%within a linear regression setup. 
+
+% \haodong{maybe merge kernel regression and linear regression into general linear models, they try to recover the power-law in linear models and study where the power comes from and what the power is related to}
+
+% \haodong{do not simply clarify the setups for different papers}
+
+% \tingkai{Emphasize the main contributions and that they did not consider multi-epoch training. Do not } 
+
+% Another line of work focused on explaining scaling laws using a kernel regression setup \citep{wei2022more,jain2024scalinglawslearningreal,
+% atanasov2024scaling}. Other studies have also investigated scaling laws and emergent capabilities \citep{michaud2024quantization,nam2024exactly}, and included other factors in scaling laws, for example, synthetic data \citep{dohmatob2024tale}, batch size \citep{zhang2024does} and momentum algorithms \citep{ferbach2025dimension}. Recently, \citet{li2025fsl} proposed a functional scaling law that characterizes the loss dynamics for general LRSs. However, these scaling law studies did not account for the impact of data reuse. In contrast, our work examines the scaling behavior of multi-epoch SGD training within the context of a linear regression setup.  \haodong{vfk look at this, little bit plain, I think}
+
+% \tingkai{Delete the papers in the second paragraph; kernel + linear regression = linear model; imitate Luo25; other work: one pass SGD/not SGD, minimizer instead our work: multi-epoch SGD}
+
+\paragraph{SGD Analysis in Linear Regression.} 
+
+
+% \haodong{
+% \begin{itemize}
+%     \item SGD in Linear regression -> one-pass ; multi-epoch ( dont mention upper bound and lower bound here)
+%     \item one-pass (the main line of works on the one-ass SGD analysis is the convergence analysis 6-8 papers) 
+%     \begin{itemize}
+%         \item convergence analysis (optimality of one-pass 3-4 papers)
+%         \item convergence rate changes under different conditions (learning rate... 3-4 papers)
+%     \end{itemize}
+%     \item  multi-epoch (the difference of multi-epoch and one-pass in convergence is the main focus 7-8 papers)
+%     \begin{itemize}
+%         \item multi-epoch can match one-pass in some scenarios
+%         \item technically, multi-epoch analysis of the effect of shuffling (w/ replacement); learning rate...
+%         \item One paper even showed multi epoch can beat one-pass...(francis bach 2019: easy and hard problems, keep this)
+%     \end{itemize}
+%     \item  our paper, however convergence analysis only provides bounds up to big-theta, preventing us from 
+% \end{itemize}
+% }
+
+
+
+
+% %\haodong{mention some scaling law papers} 
+% The analysis of SGD in linear regression has been extensively studied over the years, encompassing both one-pass and multi-epoch SGD \citep{pillaudvivien2018statisticaloptimalitystochasticgradient,lin2019optimalratesmultipassstochastic,zou2021benign,pmlr-v139-gurbuzbalaban21a,zou2022benefitsimplicitregularizationsgd,wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear,xia2024data,li2025understanding,meterez2025simplified,lin2025improved}.
+% % \haodong{we should rewrite the following statement: one-pass and ME, about shuffling, about learning rate, then ours...}
+% % In the context of one-pass SGD, \citet{zou2021benign,meterez2025simplified} considered an SGD procedure with a constant step size and averaged iterates, offering a sharp risk bound in terms of the eigenvalues of the covariance matrix. \citet{pmlr-v139-gurbuzbalaban21a} examined one-pass SGD with batch size.
+% % % and proved that the distribution of the SGD iterates will converge to a heavy-tailed stationary distribution. 
+% % \citet{zou2022benefitsimplicitregularizationsgd} compared the performance of SGD in the absence of ridge regression. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} studied SGD in linear regression under covariate shift. \citet{xia2024data} considered SGD updates with noisy gradient and analyzed the perfect deleted point problem. \citet{li2025understanding} considered SGD with an exponential moving average in the linear regression setting. 
+% In the context of one-pass SGD, many works focus mainly on the convergence analysis with matching upper and lower bounds under various scenarios. \citet{zou2021benign} considered a constant learning rate SGD and explained the benign overfitting phenomenon in over-parameterizedd settings. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} further proved the optimality of the geometrically decaying learning rate schedule over the polynomially decaying stepsize. \citet{li2025understanding} considered SGD with exponential moving average and constant learning rate, and explained the effectiveness of exponential moving average. 
+% % However, they did not consider an optimal learning rate to minimize the convergence bound.
+% However, different from our settings that tune a constant learning rate to minimize loss, they select a learning rate for their analysis.
+% For multi-epoch SGD, \citet{lin2019optimalratesmultipassstochastic} considered a scenario of mini-batch and shuffling without repacement. They analyzed the effects of mini-batch size, number of epochs, and learning rate, carefully combining these parameters to achieve the optimal convergence rate. \citet{pillaudvivien2018statisticaloptimalitystochasticgradient} showed that while single-pass averaged SGD is optimal for a certain class of "easy" problems, multiple passes are required to achieve optimal prediction performance on a different class of "hard" problems, provided that an appropriate step size is chosen. 
+% % In contrast to the matching upper and lower bounds derived by our theory, however, all the above works were only able to derive an upper bound for the loss.
+% % Nonetheless, these works have several weaknesses: (1) they only provided loose bounds for the population loss; (2) they did not consider multi-epoch training with shuffling, which is used widely in real-world scenarios; (3) they did not give a characterization of the effectiveness of multi epoch training. 
+% Nonetheless, these works did not provide tight loss bounds of up to $o(1)$ order under multi‑epoch random reshuffling with a step size explicitly optimized for prediction risk.
+% In this work, we discussed $K$-epoch SGD training in linear regression with shuffling under an optimal constant learning rate. We derived tight risk bounds up to a $1+o(1)$ order, and used the results to determine $E(K,N)$.
+
+The analysis of SGD in linear regression has been extensively studied over the years, encompassing both one-pass and multi-epoch SGD. 
+% \citep{pillaudvivien2018statisticaloptimalitystochasticgradient,lin2019optimalratesmultipassstochastic,,lin2025improved}.
+% \haodong{we should rewrite the following statement: one-pass and ME, about shuffling, about learning rate, then ours...}
+% In the context of one-pass SGD, \citet{zou2021benign,meterez2025simplified} considered an SGD procedure with a constant step size and averaged iterates, offering a sharp risk bound in terms of the eigenvalues of the covariance matrix. \citet{pmlr-v139-gurbuzbalaban21a} examined one-pass SGD with batch size.
+% % and proved that the distribution of the SGD iterates will converge to a heavy-tailed stationary distribution. 
+% \citet{zou2022benefitsimplicitregularizationsgd} compared the performance of SGD in the absence of ridge regression. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} studied SGD in linear regression under covariate shift. \citet{xia2024data} considered SGD updates with noisy gradient and analyzed the perfect deleted point problem. \citet{li2025understanding} considered SGD with an exponential moving average in the linear regression setting. 
+% In the context of one-pass SGD, many works focus mainly on the convergence analysis with matching upper and lower bounds under various scenarios. \citet{zou2021benign} considered a constant learning rate SGD and explained the benign overfitting phenomenon in over-parameterizedd settings. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} further proved the optimality of the geometrically decaying learning rate schedule over the polynomially decaying stepsize. \citet{li2025understanding} considered SGD with exponential moving average and constant learning rate, and explained the effectiveness of exponential moving average. 
+% % However, they did not consider an optimal learning rate to minimize the convergence bound.
+% However, different from our settings that tune a constant learning rate to minimize loss, they select a learning rate for their analysis.
+% \citep{pmlr-v139-gurbuzbalaban21a,}
+In the context of one-pass SGD, many works conducted convergence analyses under various scenarios \citep{ge2019step,zou2022benefitsimplicitregularizationsgd,wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear,xia2024data,li2025understanding,meterez2025simplified,li2026optimal}.
+% and showed that the convergence rate of SGD changes under different selections of learning rate schedule \citep{ying2008online,tarres2014online,lin2016generalization,ge2019step,pmlr-v139-gurbuzbalaban21a,zou2022benefitsimplicitregularizationsgd,wu2022iterateriskboundssgd}.
+% \tingkai{terres and yao, gurbuz not linear regression; ying and pontil didn't discover a version}
+% focus mainly on the convergence analysis with matching upper and lower bounds under various scenarios. \citet{zou2021benign} considered a constant learning rate SGD and explained the benign overfitting phenomenon in over-parameterizedd settings. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} further proved the optimality of the geometrically decaying learning rate schedule over the polynomially decaying stepsize. \citet{li2025understanding} considered SGD with exponential moving average and constant learning rate, and explained the effectiveness of exponential moving average. 
+% However, they did not consider an optimal learning rate to minimize the convergence bound.
+% However, different from our settings that tune a constant learning rate to minimize loss, they select a learning rate for their analysis.
+% \tingkai{Lin 16: not linear regression, but multi pass}
+For multi-epoch SGD,
+\citet{lin2019optimalratesmultipassstochastic} showed that multiple passes could act as a regularization parameter, and \citet{pillaudvivien2018statisticaloptimalitystochasticgradient} proved that multiple passes could achieve optimal prediction performance on a class of problems. 
+% These two papers conducted analysis on uniformly sampling, while some other papers focused mainly on random shuffling.
+% Another line of work focuses mainly on the effects of random shuffling.
+% \citet{ahn2020sgd} derived the optimal convergence rates under convex and non-convex settings. \citet{haochen2019randomshufflingbeatssgd,mishchenko2021randomreshufflingsimpleanalysis,G_rb_zbalaban_2019} theoretically proved that multi-epoch training with shuffling achieves faster convergence rates than uniform sampling.
+%some works analyzed the effect of shuffling \citep{ahn2020sgd} and showed that
+%multi-epoch training with shuffling can achieve better performance \citep{haochen2019randomshufflingbeatssgd,mishchenko2021randomreshufflingsimpleanalysis,G_rb_zbalaban_2019}. 
+% \citet{lin2019optimalratesmultipassstochastic} considered a scenario of mini-batch and shuffling without repacement. They analyzed the effects of mini-batch size, number of epochs, and learning rate, carefully combining these parameters to achieve the optimal convergence rate. \citet{pillaudvivien2018statisticaloptimalitystochasticgradient} showed that while single-pass averaged SGD is optimal for a certain class of "easy" problems, multiple passes are required to achieve optimal prediction performance on a different class of "hard" problems, provided that an appropriate step size is chosen. 
+% In contrast to the matching upper and lower bounds derived by our theory, however, all the above works were only able to derive an upper bound for the loss.
+% Nonetheless, these works have several weaknesses: (1) they only provided loose bounds for the population loss; (2) they did not consider multi-epoch training with shuffling, which is used widely in real-world scenarios; (3) they did not give a characterization of the effectiveness of multi epoch training. 
+% Nonetheless, these works did not provide tight loss bounds of up to $o(1)$ order under multi‑epoch random reshuffling with a step size explicitly optimized for prediction risk.
+Nonetheless, all these above works only provide the upper bound (or matching lower bound) of the loss for their convergence analysis, which we cannot apply to giving an accurate characterization of $E(K,N)$. 
+% up to $o(1)$ order under multi‑epoch random reshuffling with a step size explicitly optimized for prediction risk.
+In this work, we discuss $K$-epoch SGD training in linear regression with shuffling without replacement, under an optimal constant learning rate. We derive tight risk bounds up to a $1+o(1)$ order, and used the results to determine $E(K,N)$.
+
+% \haodong{only able to derive... is too harsh, give another summary for these papers. also, what about our paper?}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% The analysis of SGD in linear regression has been extensively studied over the years, encompassing both one-pass and multi-epoch SGD. 
+% % \citep{pillaudvivien2018statisticaloptimalitystochasticgradient,lin2019optimalratesmultipassstochastic,,lin2025improved}.
+% % \haodong{we should rewrite the following statement: one-pass and ME, about shuffling, about learning rate, then ours...}
+% % In the context of one-pass SGD, \citet{zou2021benign,meterez2025simplified} considered an SGD procedure with a constant step size and averaged iterates, offering a sharp risk bound in terms of the eigenvalues of the covariance matrix. \citet{pmlr-v139-gurbuzbalaban21a} examined one-pass SGD with batch size.
+% % % and proved that the distribution of the SGD iterates will converge to a heavy-tailed stationary distribution. 
+% % \citet{zou2022benefitsimplicitregularizationsgd} compared the performance of SGD in the absence of ridge regression. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} studied SGD in linear regression under covariate shift. \citet{xia2024data} considered SGD updates with noisy gradient and analyzed the perfect deleted point problem. \citet{li2025understanding} considered SGD with an exponential moving average in the linear regression setting. 
+% % In the context of one-pass SGD, many works focus mainly on the convergence analysis with matching upper and lower bounds under various scenarios. \citet{zou2021benign} considered a constant learning rate SGD and explained the benign overfitting phenomenon in over-parameterizedd settings. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} further proved the optimality of the geometrically decaying learning rate schedule over the polynomially decaying stepsize. \citet{li2025understanding} considered SGD with exponential moving average and constant learning rate, and explained the effectiveness of exponential moving average. 
+% % % However, they did not consider an optimal learning rate to minimize the convergence bound.
+% % However, different from our settings that tune a constant learning rate to minimize loss, they select a learning rate for their analysis.
+% In the context of one-pass SGD, many works conducted convergence analyses under various scenarios \citep{ge2019step,pmlr-v139-gurbuzbalaban21a,zou2022benefitsimplicitregularizationsgd,wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear,xia2024data,li2025understanding,meterez2025simplified} and showed that the convergence rate of SGD changes under different selections of learning rate schedule \citep{ying2008online,tarres2014online,lin2016generalization,ge2019step,pmlr-v139-gurbuzbalaban21a,zou2022benefitsimplicitregularizationsgd,wu2022iterateriskboundssgd}.
+% % focus mainly on the convergence analysis with matching upper and lower bounds under various scenarios. \citet{zou2021benign} considered a constant learning rate SGD and explained the benign overfitting phenomenon in over-parameterizedd settings. \citet{wu2022iterateriskboundssgd,wu2022powerlimitationpretrainingfinetuninglinear} further proved the optimality of the geometrically decaying learning rate schedule over the polynomially decaying stepsize. \citet{li2025understanding} considered SGD with exponential moving average and constant learning rate, and explained the effectiveness of exponential moving average. 
+% % However, they did not consider an optimal learning rate to minimize the convergence bound.
+% % However, different from our settings that tune a constant learning rate to minimize loss, they select a learning rate for their analysis.
+% For multi-epoch SGD,
+% \citet{lin2019optimalratesmultipassstochastic} 
+
+% analyzed the effects of multi-epoch training together with mini-batch size and learning rate, and tuned them to optimal. \citet{pillaudvivien2018statisticaloptimalitystochasticgradient} proved that multiple passes can achieve optimal prediction performance on a class of ``hard'' problems, while one pass achieves optimal performance on ``easy'' tasks.
+% Another line of work focuses mainly on the effects of random shuffling.
+% \citet{ahn2020sgd} derived the optimal convergence rates under convex and non-convex settings. \citet{haochen2019randomshufflingbeatssgd,mishchenko2021randomreshufflingsimpleanalysis,G_rb_zbalaban_2019} theoretically proved that multi-epoch training with shuffling achieves faster convergence rates than uniform sampling.
+% %some works analyzed the effect of shuffling \citep{ahn2020sgd} and showed that
+% %multi-epoch training with shuffling can achieve better performance \citep{haochen2019randomshufflingbeatssgd,mishchenko2021randomreshufflingsimpleanalysis,G_rb_zbalaban_2019}. 
+% % \citet{lin2019optimalratesmultipassstochastic} considered a scenario of mini-batch and shuffling without repacement. They analyzed the effects of mini-batch size, number of epochs, and learning rate, carefully combining these parameters to achieve the optimal convergence rate. \citet{pillaudvivien2018statisticaloptimalitystochasticgradient} showed that while single-pass averaged SGD is optimal for a certain class of "easy" problems, multiple passes are required to achieve optimal prediction performance on a different class of "hard" problems, provided that an appropriate step size is chosen. 
+% % In contrast to the matching upper and lower bounds derived by our theory, however, all the above works were only able to derive an upper bound for the loss.
+% % Nonetheless, these works have several weaknesses: (1) they only provided loose bounds for the population loss; (2) they did not consider multi-epoch training with shuffling, which is used widely in real-world scenarios; (3) they did not give a characterization of the effectiveness of multi epoch training. 
+% % Nonetheless, these works did not provide tight loss bounds of up to $o(1)$ order under multi‑epoch random reshuffling with a step size explicitly optimized for prediction risk.
+% Nonetheless, all these above works only provide the upper bound (or matching lower bound) of the loss for their convergence analysis, which we cannot apply to giving an accurate characterization of $E(K,N)$. 
+% % up to $o(1)$ order under multi‑epoch random reshuffling with a step size explicitly optimized for prediction risk.
+% In this work, we discuss $K$-epoch SGD training in linear regression with shuffling without replacement, under an optimal constant learning rate. We derive tight risk bounds up to a $1+o(1)$ order, and used the results to determine $E(K,N)$.
+
+% % \haodong{only able to derive... is too harsh, give another summary for these papers. also, what about our paper?}

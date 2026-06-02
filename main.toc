@@ -1,0 +1,107 @@
+\contentsline {chapter}{\numberline {Chapter 1\hspace {.3em}}Introduction}{1}{chapter.1}%
+\contentsline {paragraph}{Our Contributions.}{2}{paragraph*.6}%
+\contentsline {chapter}{\numberline {Chapter 2\hspace {.3em}}Related Work}{3}{chapter.2}%
+\contentsline {paragraph}{Data Reuse in LLM Pre-Training.}{3}{paragraph*.7}%
+\contentsline {paragraph}{Empirical Findings on Scaling Laws.}{3}{paragraph*.8}%
+\contentsline {paragraph}{Theoretical Explanations for Scaling Laws.}{3}{paragraph*.9}%
+\contentsline {paragraph}{SGD Analysis in Linear Regression.}{4}{paragraph*.10}%
+\contentsline {paragraph}{Comparison with \blx@tocontentsinit {0}\citet {lin2025improved}.}{4}{paragraph*.11}%
+\contentsline {chapter}{\numberline {Chapter 3\hspace {.3em}}Preliminaries}{5}{chapter.3}%
+\contentsline {paragraph}{Notations.}{5}{paragraph*.12}%
+\contentsline {paragraph}{Linear Regression Problem.}{5}{paragraph*.13}%
+\contentsline {paragraph}{Multi-Epoch SGD Training Algorithm.}{5}{paragraph*.14}%
+\contentsline {paragraph}{Comparing Performance under Optimal Learning Rate Regime.}{6}{paragraph*.15}%
+\contentsline {chapter}{\numberline {Chapter 4\hspace {.3em}}Multi-Epoch Scaling in Strongly Convex Linear Regression}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Main Results}{7}{section.4.1}%
+\contentsline {paragraph}{Larger Datasets Can Be Repeated More.}{8}{paragraph*.16}%
+\contentsline {paragraph}{Discussion: Effect of Learning Rate Decay.}{9}{paragraph*.17}%
+\contentsline {section}{\numberline {4.2}Proof Sketch}{9}{section.4.2}%
+\contentsline {paragraph}{Step 1: Bias-Variance Decomposition for Training Dynamics.}{9}{paragraph*.18}%
+\contentsline {paragraph}{Step 2: Analytic Risk Approximation by Matrix Concentration.}{10}{paragraph*.19}%
+\contentsline {paragraph}{Step 3: Narrowing the Range for Optimal Learning Rate.}{11}{paragraph*.20}%
+\contentsline {paragraph}{Step 4: Deriving the Approximately Optimal Learning Rate.}{12}{paragraph*.21}%
+\contentsline {chapter}{\numberline {Chapter 5\hspace {.3em}}A Solvable Case with Zipf-distributed Data}{13}{chapter.5}%
+\contentsline {paragraph}{Problem Setup.}{13}{paragraph*.22}%
+\contentsline {paragraph}{Interpretation.}{13}{paragraph*.23}%
+\contentsline {subsection}{\numberline {5.1}Results on Power-Law Spectrum}{13}{subsection.5.0.1}%
+\contentsline {subsection}{\numberline {5.2}Results on Logarithmic Power-law Spectrum}{14}{subsection.5.0.2}%
+\contentsline {paragraph}{The Saturation Point Varies across Different Problem Setups.}{15}{paragraph*.24}%
+\contentsline {chapter}{\numberline {Chapter 6\hspace {.3em}}Experiments}{17}{chapter.6}%
+\contentsline {subsection}{\numberline {6.1}Simulations in \Cref {sec:strongly_convex}}{17}{subsection.6.0.1}%
+\contentsline {paragraph}{Experiments Setup.}{17}{paragraph*.26}%
+\contentsline {paragraph}{Results.}{17}{paragraph*.27}%
+\contentsline {subsection}{\numberline {6.2}Simulations in \Cref {sec:power-spectrum}}{17}{subsection.6.0.2}%
+\contentsline {paragraph}{Results.}{18}{paragraph*.28}%
+\contentsline {subsection}{\numberline {6.3}Empirical Verification in Large Language Models}{18}{subsection.6.0.3}%
+\contentsline {chapter}{\numberline {Chapter 7\hspace {.3em}}Conclusion}{21}{chapter.7}%
+\contentsline {chapter}{\numberline {Chapter 8\hspace {.3em}}Acknowledgement}{23}{chapter.8}%
+\contentsline {chapter}{\numberline {Appendix A\hspace {.3em}}Pretraining Setup}{25}{appendix.A}%
+\contentsline {chapter}{\numberline {Appendix B\hspace {.3em}}Additional Results and Simulations for Logarithmic Power-Law Spectrum}{27}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Scaling Law for Logarithmic Power-Law Spectrum}{27}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Simulations in \Cref {sec:log-power-spectrum}}{27}{section.B.2}%
+\contentsline {paragraph}{Experiments Setup.}{27}{paragraph*.32}%
+\contentsline {paragraph}{Simulations for the Solvable Model.}{27}{paragraph*.33}%
+\contentsline {chapter}{\numberline {Appendix C\hspace {.3em}}Additional Notations}{29}{appendix.C}%
+\contentsline {paragraph}{Key Quantities.}{29}{paragraph*.35}%
+\contentsline {paragraph}{Pseudo-expectation Notation $\tilde {\mathbb {E}}$.}{29}{paragraph*.36}%
+\contentsline {chapter}{\numberline {Appendix D\hspace {.3em}}Proof of Main Results in Strongly Convex Linear Regression}{31}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}Step I: A Concrete Version of Bias-Variance Decomposition}{31}{subsection.D.0.1}%
+\contentsline {subsection}{\numberline {D.2}Step II: Risk Approximation and Error Bound Analysis}{32}{subsection.D.0.2}%
+\contentsline {subsubsection}{\numberline {D.2.1}Variance Term Analysis: Proof of \Cref {lem:variance-estimate}}{33}{subsubsection.D.0.2.1}%
+\contentsline {paragraph}{Upper bound for $I_1$.}{36}{paragraph*.37}%
+\contentsline {paragraph}{Upper bound for $I_2$.}{39}{paragraph*.38}%
+\contentsline {subsubsection}{\numberline {D.2.2}Bias Term Analysis: Proof of \Cref {lem:bias-estimate}}{42}{subsubsection.D.0.2.2}%
+\contentsline {paragraph}{Lower bound.}{45}{paragraph*.39}%
+\contentsline {paragraph}{Upper bound.}{45}{paragraph*.40}%
+\contentsline {subsection}{\numberline {D.3}Step III: Narrowing the Range for Optimal Learning Rate}{46}{subsection.D.0.3}%
+\contentsline {subsubsection}{\numberline {D.3.1}A description of the Range of Optimal Learning Rate, Small-$K$ Case}{47}{subsubsection.D.0.3.1}%
+\contentsline {subsubsection}{\numberline {D.3.2}A description of the Range of Optimal Learning Rate, Large-$K$ Case}{49}{subsubsection.D.0.3.2}%
+\contentsline {subsubsection}{\numberline {D.3.3}An Approximation of the Excess Risk, Small-$K$ Case}{50}{subsubsection.D.0.3.3}%
+\contentsline {subsubsection}{\numberline {D.3.4}An Approximation of the Excess Risk, Large-$K$ Case}{51}{subsubsection.D.0.3.4}%
+\contentsline {subsection}{\numberline {D.4}Step IV: Approximately Optimal Learning Rate}{52}{subsection.D.0.4}%
+\contentsline {subsubsection}{\numberline {D.4.1}Proof of \Cref {thm:convex-opt-lr}, small $K$}{52}{subsubsection.D.0.4.1}%
+\contentsline {paragraph}{Part I: Minimizing the Approximation of the Excess Risk}{52}{paragraph*.41}%
+\contentsline {paragraph}{Part II: Error Bound Analysis}{53}{paragraph*.42}%
+\contentsline {subsubsection}{\numberline {D.4.2}Proof of \Cref {thm:convex-opt-lr}, large $K$}{53}{subsubsection.D.0.4.2}%
+\contentsline {paragraph}{Part I: Minimizing the Approximation of the Excess Risk}{53}{paragraph*.43}%
+\contentsline {paragraph}{Part II: Error Bound Analysis}{54}{paragraph*.44}%
+\contentsline {subsection}{\numberline {D.5}Proof of \Cref {thm:strongly-convex-scaling-law}}{54}{subsection.D.0.5}%
+\contentsline {paragraph}{When $K = o(\log N)$,}{55}{paragraph*.45}%
+\contentsline {paragraph}{When $K = \omega \left (\log N\right )$,}{56}{paragraph*.46}%
+\contentsline {subsection}{\numberline {D.6}Proof of \Cref {thm:convex-E_K}}{56}{subsection.D.0.6}%
+\contentsline {paragraph}{When $K = o(\log N)$,}{56}{paragraph*.47}%
+\contentsline {paragraph}{When $K = \omega (\log N)$,}{58}{paragraph*.48}%
+\contentsline {chapter}{\numberline {Appendix E\hspace {.3em}}Proof Outline for the Solvable Case with Zipf-distributed Data}{61}{appendix.E}%
+\contentsline {chapter}{\numberline {Appendix F\hspace {.3em}}Proof of Main Results for the Solvable Case with Zipf-distributed Data}{63}{appendix.F}%
+\contentsline {subsection}{\numberline {F.1}A Closed Formula for the Excess Risk: Proof of \Cref {thm:one-hot-loss-estimate}}{63}{subsection.F.0.1}%
+\contentsline {subsection}{\numberline {F.2}Scaling Laws for Power-Law Spectrum: Proof of \Cref {thm:one-hot-scaling-law}}{64}{subsection.F.0.2}%
+\contentsline {subsubsection}{\numberline {F.2.1}Proof of \Cref {thm:one-hot-scaling-law}: Small-$K$ Case}{64}{subsubsection.F.0.2.1}%
+\contentsline {paragraph}{An Approximation of $S_2(K,N;\eta )$.}{64}{paragraph*.49}%
+\contentsline {paragraph}{Additional Technical Lemmas.}{67}{paragraph*.50}%
+\contentsline {paragraph}{An Approximation of $S_1(K,N;\eta )$.}{67}{paragraph*.51}%
+\contentsline {paragraph}{The Calculation of $\bar {\mathcal {R}}^*(K, N)$.}{68}{paragraph*.52}%
+\contentsline {subsubsection}{\numberline {F.2.2}Proof of \Cref {thm:one-hot-scaling-law}: Large-$K$ Case}{69}{subsubsection.F.0.2.2}%
+\contentsline {paragraph}{An Approximation of $S_2(K,N;\eta )$.}{69}{paragraph*.53}%
+\contentsline {paragraph}{An Approximation of $S_1(K,N;\eta )$.}{70}{paragraph*.54}%
+\contentsline {paragraph}{The Calculation of $\bar {\mathcal {R}}^*(K, N)$.}{70}{paragraph*.55}%
+\contentsline {subsection}{\numberline {F.3}$E(K,N)$ for Power-Law Spectrum: Proof of \Cref {thm:one-hot-E_K-v2}}{71}{subsection.F.0.3}%
+\contentsline {subsubsection}{\numberline {F.3.1}Proof of \Cref {thm:one-hot-E_K-v2}, small-$K$ case}{71}{subsubsection.F.0.3.1}%
+\contentsline {subsubsection}{\numberline {F.3.2}Proof of \Cref {thm:one-hot-E_K-v2}, Large-$K$ Case}{71}{subsubsection.F.0.3.2}%
+\contentsline {subsection}{\numberline {F.4}Scaling Laws for Logarithmic Power-Law Spectrum: Proof of \Cref {thm:one-hot-log-scaling-law}}{72}{subsection.F.0.4}%
+\contentsline {subsubsection}{\numberline {F.4.1}Proof of \Cref {thm:one-hot-log-scaling-law}: Small-$K$ Case}{73}{subsubsection.F.0.4.1}%
+\contentsline {paragraph}{An Approximation of $V_2(K,N;\eta )$.}{73}{paragraph*.56}%
+\contentsline {paragraph}{An Approximation of $V_1(K,N;\eta )$.}{76}{paragraph*.57}%
+\contentsline {paragraph}{The Calculation of $\bar {\mathcal {R}}^*(K, N)$.}{77}{paragraph*.58}%
+\contentsline {subsubsection}{\numberline {F.4.2}Proof of \Cref {thm:one-hot-log-scaling-law}, Large-$K$ case}{77}{subsubsection.F.0.4.2}%
+\contentsline {paragraph}{An Approximation of $V_2(K,N;\eta )$.}{77}{paragraph*.59}%
+\contentsline {paragraph}{An Approximation of $V_1(K,N;\eta )$.}{79}{paragraph*.60}%
+\contentsline {paragraph}{The Calculation of $\bar {\mathcal {R}}^*(K, N)$.}{79}{paragraph*.61}%
+\contentsline {subsection}{\numberline {F.5}$E(K,N)$ for Logarithmic Power-Law Spectrum: Proof of \Cref {thm:one-hot-E_K-log-spectrum}}{79}{subsection.F.0.5}%
+\contentsline {subsubsection}{\numberline {F.5.1}Proof of \Cref {thm:one-hot-E_K-log-spectrum}, Small-$K$ Case}{79}{subsubsection.F.0.5.1}%
+\contentsline {subsubsection}{\numberline {F.5.2}Proof of \Cref {thm:one-hot-E_K-log-spectrum}, Large-$K$ Case}{79}{subsubsection.F.0.5.2}%
+\contentsline {chapter}{\numberline {Appendix G\hspace {.3em}}Additional Technical lemmas}{81}{appendix.G}%
+\contentsline {chapter}{\numberline {Appendix H\hspace {.3em}}Discussion}{89}{appendix.H}%
+\contentsline {paragraph}{Problem Setup.}{89}{paragraph*.62}%
+\contentsline {chapter}{致谢}{99}{appendix*.63}%
+\contentsline {chapter}{北京大学学位论文原创性声明和使用授权说明}{101}{appendix*.64}%
+\contentsfinish 

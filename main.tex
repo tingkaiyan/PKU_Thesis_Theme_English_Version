@@ -1,0 +1,268 @@
+% Copyright (c) 2008-2009 solvethis
+% Copyright (c) 2010-2016,2018-2019,2021 Casper Ti. Vector
+% Copyright (c) 2021 Kurapica
+% Copyright (c) 2021 iofu728
+% Overleaf version.
+
+%*********************************************************************
+% iofu728-pkuthss: 北京大学研究生学位论文模板
+% 2021/06/09 v1.0.0
+%
+% 重要提示：
+%   1. 当前overleaf版符合2021研究生学位论文要求，可通过图书馆审核
+%   2. 当前版本基于pkuthss v1.9.0
+%   3. 请使用UTF-8编码，XeLaTeX方式编译
+%   4. 请仔细阅读用户文档
+%   5. 修改、使用、发布本文档类请务必遵循LaTeX Project Public License和知识共享4.0
+%   6. 如有疑问github/iofu728/pkuthss上提问或联系作者@iofu728
+%*********************************************************************
+
+\documentclass[fontset=fandol,ugly]{pkuthss}
+  % 学位论文模式  ugly    (默认打开，请保留)
+  % 盲审模式      blind   (默认关闭)
+  % 字体库        fontset
+  %   auto | windows | windows@overleaf | mac | fandol | ubuntu | none
+  % windows*, mac为商业字体，如需使用请遵循相应版权协议(默认下overleaf中不可用)
+  % fandol与windows效果相近，但字符库偏少，推荐使用(默认);
+  % ubuntu字体效果偏差较大; 设为none时需自行配置字体集;
+\PassOptionsToPackage{
+  pdfencoding=unicode,
+  breaklinks,
+  colorlinks,
+  linkcolor=black,
+  anchorcolor=blue,
+  citecolor=blue
+}{hyperref}
+\usepackage[backend=biber,style=gb7714-2015]{biblatex}
+  % 参考文献遵循GB/T 7714-2015标准，使用biblatex-gb7714-2015 宏包。
+  % 此处使用顺序编码制，如使用著者-出版年制则更改为b7714-2015ay。
+\input{chap/ReviewTableHead}
+\usepackage{xeCJK} % 用于引入楷体
+\usepackage{soul} % 用于设置下划线宽度
+\setul{}{2pt}
+\newcommand{\kaiti}{\CJKfamily{zhkai}}
+% 示例文档用包和设定，该段均可移除.
+\usepackage{enumitem,fancyvrb}
+\usepackage{booktabs,multirow,longtable,makecell} % 表格相关
+\RecustomVerbatimEnvironment{Verbatim}{Verbatim}{frame = single, tabsize = 4, fontsize=\footnotesize}
+\renewcommand{\v}[1]{\boldsymbol{#1}}
+\newcommand\pkg[1]{\textsf{#1}}
+
+
+
+% 参考文献边距字体
+\setlength{\bibitemsep}{3bp}
+\renewcommand*{\bibfont}{\zihao{5}\linespread{1.27}\selectfont}
+
+\pkuthssinfo{
+	cthesisname = {更大规模数据集可承受更多重复使用：线性回归中多轮次缩放规律的理论分析}, %
+ 	thesiscover = {本科生毕业论文},
+	ethesisname = {Master Thesis},
+	ctitle = {更大规模数据集可承受更多重复使用：线性回归中多轮次缩放规律的理论分析},
+	etitle = {Larger Datasets Can Be Repeated More: A Theoretical Analysis of Multi-Epoch Scaling in Linear Regression},
+	cauthor = {颜廷恺}, eauthor = {Tingkai Yan},
+	studentid = {2200011481},
+	% 具体时间以教务为准，初稿3月，送审4月，答辩5月，最终6月。
+	date = {\zhdigits{2022}\ \ 年\ \ \zhnumber{6}\ \ 月},
+	school = {数学科学学院},
+	cmajor = {统计学}, emajor = {Statistics},
+	direction = {XXXX},
+	mentorlines = {1}, % 导师个数
+	% 副教授 A.P. 讲师 Lec.
+	cmentor = {吕凯风\ \ 助理教授}, ementor = {Asst.\ Prof.\ Kaifeng Lyu},
+	ckeywords = {数据标度律，多轮训练，数据复用，随机梯度下降，线性回归},
+	ekeywords = {data scaling laws, multi-epoch training, data reuse, stochastic gradient descent, linear regression},
+	% 盲审模式参数, 需在documentclass增加blind
+	blindid = {XXXXXXXXX}, discipline = {XXXX}
+}
+\addbibresource{ref.bib}
+\input{math_commands.tex}
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+% \usepackage[breaklinks,colorlinks,
+%             linkcolor=black,
+%             anchorcolor=blue,
+%             citecolor=blue
+%             ]{hyperref}
+% \usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+% \usepackage[numbers]{natbib}
+
+
+\usepackage{graphicx} % Required for inserting images
+\usepackage{wrapfig}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{amsmath}
+\let\openbox\relax
+\usepackage{amsthm}
+\renewcommand{\proofname}{Proof}
+\usepackage{bm}
+\usepackage{subcaption}
+\usepackage{comment}
+% \usepackage{cite}
+% \usepackage[numbers, compress]{natbib}
+% \usepackage{cleveref}
+\usepackage{dsfont}
+\usepackage{cleveref}
+\input{extra_math}
+\input{extra_symbol}
+\usepackage{graphicx}   % For including images
+\usepackage{subcaption} % For subfigures
+
+\ctexset{
+  chapter = {
+    name = {Chapter\space, },
+    number = \arabic{chapter}
+  }
+}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\AtBeginDocument{%
+  \renewcommand{\figurename}{Figure}%
+  \renewcommand{\tablename}{Table}%
+}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{hypothesis}{Hypothesis}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{assumption}{Assumption}[chapter]
+\newtheorem{example}{Example}[chapter]
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{axiom}{Axiom}{Axioms}
+\crefname{example}{Example}{Examples}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{subsubappendix}{Appendix}{Appendices}
+\crefname{subsubsubappendix}{Appendix}{Appendices}
+
+\renewcommand{\thesubsection}{%
+  \ifnum\value{section}=0
+    \thechapter.\arabic{subsection}%
+  \else
+    \thesection.\arabic{subsection}%
+  \fi
+}
+\renewcommand{\theequation}{%
+  \ifnum\value{section}=0
+    \thechapter.\arabic{equation}%
+  \else
+    \thesection.\arabic{equation}%
+  \fi
+}
+
+\usepackage{comment}
+
+
+\newcommand{\kaifeng}[1]{{\color{purple}Kaifeng: #1}}
+\newcommand{\tingkai}[1]{{\color{orange}Tingkai: #1}}
+\newcommand{\haodong}[1]{[{\color{orange}Haodong: #1}]}
+\newcommand{\binghui}[1]{{\color{green}binghui: #1}}
+\newcommand{\kairong}[1]{{\color{red}kairong: #1}}
+\allowdisplaybreaks[1]
+\newcommand{\fakeE}{\Tilde{\E}}
+\newcommand{\fakeH}{\Tilde{\mH}}
+\newcommand{\fakesquH}{\Tilde{\mH^2}}
+
+\newcommand{\ME}{\mathrm{ME}}
+\newcommand{\OP}{\mathrm{OP}}
+\newcommand{\bias}{\mathrm{bias}}
+\newcommand{\var}{\mathrm{var}}
+\newcommand{\deltaA}{\delta_{\mathrm{A}}}
+\newcommand{\normnone}[1]{\|#1\|}
+\newcommand{\lnormnone}[1]{\left\|#1\right\|}
+
+\begin{document}
+	\frontmatter
+	\pagestyle{empty}
+	\maketitle
+	\clearpage
+	\input{chap/ReviewTable}
+	\clearpage
+	%\cleardoublepage
+	% 需替换门户版权声明pdf
+	
+	\include{chap/copy}
+
+	%\cleardoublepage
+	\clearpage
+	\pagestyle{plain}
+	\setcounter{page}{0}
+	\pagenumbering{Roman}
+	\include{chap/abs}
+	% \renewcommand{\contentsname}{\centerline{目\hphantom{汉字}录}} % skipher
+	\renewcommand{\contentsname}{\centerline{目\quad 录}} % skipher
+	\tableofcontents
+	% 如有需要使用主要符号对照表
+	% \include{chap/deno}
+
+	\mainmatter
+	\include{chap/01_intro}
+	\include{chap/02_related_work}
+	\include{chap/03_setup}
+	\include{chap/04_strongly_convex}
+	\input{chap/05_one_hot}
+
+    \input{chap/06_experiments}
+    
+    \input{chap/07_conclusion}
+    
+    \appendix
+    \ctexset{
+      chapter = {
+        name = {Appendix\space, },
+        number = \Alph{chapter}
+      }
+    }
+    \renewcommand{\thechapter}{\Alph{chapter}}
+    \input{appendix/appendix_additional_experiments}
+
+    \input{appendix/appendix_log_spectrum}
+    
+    \newpage
+    
+    \input{appendix/appendix_notations}
+    
+    %\input{appendix_strongly_conv_tech_challenge}
+    
+    % \input{appendix_outline_strongly_convex}
+    
+    \input{appendix/appendix_proof_strongly_convex}
+    
+    \newpage
+    
+    \input{appendix/appendix_outline_one_hot}
+    
+    \input{appendix/appendix_proof_one_hot}
+    
+    \newpage
+    
+    \input{appendix/appendix_tech_lemmas}
+    
+    \input{appendix/appendix_discussion}
+    % \printbibliography[heading = bibintoc]
+    % 如有需要使用研究生成果页
+    % \include{chap/ach}
+
+	\backmatter
+	\include{chap/ack}
+	% 需替换门户原创页pdf/扫描pdf
+	\include{chap/origin}
+
+\end{document}
+
+% vim:ts=4:sw=4

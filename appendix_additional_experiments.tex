@@ -1,0 +1,129 @@
+\chapter{Pretraining Setup}\label{app:setup}
+
+% \paragraph{Pretraining Setup.}
+In our pretraining experiments, we employ the AdamW optimizer with a weight decay of 0.1 and a gradient clip of 1.0. We set the peak learning rate to 0.001, aligning with the approximate optimal learning rate reported by~\citet{li2025predictablescalei}. Balancing the optimal batch size suggested by~\citet{li2025predictablescalei} with training efficiency, we utilize a sequence batch size of 128, which corresponds to roughly 0.5M data points per batch. We adopt the vocabulary of Qwen2.5~\citep{qwen2025qwen25technicalreport} models. Our pretraining model consists of approximately 117 million non-embedding parameters, consistent with the methodology of~\citet{kaplan2020scaling}, and a total of 331 million parameters following the convention of~\citet{hoffmann2022training}. The detailed hyperparameter configurations are presented in \Cref{tab:hyper}, and the model architecture specifications are provided in \Cref{tab:model}. To ensure a fair comparison by eliminating the influence of batch order variations, we fix the random seed that governs the data stream across all experiments.
+
+% \begin{figure}
+%     \centering
+%     % \includegraphics[width=0.6\linewidth]{figs/loss_over_step.pdf}
+%     \includegraphics[width=0.6\linewidth]{figs/E_k_over_fresh_data_size.pdf}
+    
+%     \caption{The effective reuse rate $E(K,N)$ as a function of the fresh data size $N$.}\label{fig:ek-data}
+% \end{figure}
+%     % \includegraphics[width=\linewidth]{figures/LLM/loss_over_step.pdf}
+%     % \caption{Training loss as a function of training steps for different fresh data sizes.}
+%     % \label{fig:loss-step}
+
+    
+\begin{table}[htbp!]
+\centering
+\caption{Model configurations and parameter counts. $d_h$: hidden dimension; $d_f$: feed-forward dimension; $n_l$: number of Transformer layers; $n_h$: number of attention heads; $n_{kv}$: number of key-value heads (for grouped-query attention); Vocab Size: size of tokenizer vocabulary; \#NE params: number of non-embedding parameters (in millions); \#Params: total number of model parameters (in millions).}
+\label{tab:model}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Name & $d_{h}$ & $d_f$ & $n_l$ & $n_h$ & $n_{kv}$ & Vocab Size & \#NE params & \#Params \\
+\midrule
+0.5B & 896 & 4864 & 24 & 14 & 2 & 151936 & 355 & 491 \\
+0.3B & 640 & 3328 & 16 & 10 & 2 & 151936 & 117 & 331 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htbp!]
+\centering
+\caption{LLM Experiment Settings\label{tab:hyper}}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+\textbf{Data} & \\
+\quad Sequence Batch Size & 128 \\
+\quad Sequence Length & 4096 \\
+\midrule
+\textbf{Learning Rate} & \\
+\quad Peak Learning Rate & 0.001 \\
+\quad Schedule & Constant \\
+\quad Warmup Steps & 400 \\
+\midrule
+\textbf{Optimizer} & \\
+\quad Optimizer & AdamW \\
+\quad Weight Decay & 0.1 \\
+\quad $\beta_1$ & 0.9 \\
+\quad $\beta_2$ & 0.95 \\
+\quad $\epsilon$ & 1e-8 \\
+\quad Gradient Clip & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \section{Additional Experiments}\label{app:setup}
+
+% In our pretraining experiments, we employ the AdamW optimizer with a weight decay of 0.1 and gradient clip of 1.0. We choose the peak learning rate as 0.001, around the optimal learning rate reported in~\citet{li2025predictablescalei}. We trade-off the optimal batch size according to~\citet{li2025predictablescalei} with the training efficiency, and use sequence batch size as 128, approximately 0.5M data each batch. Our pretraining model is approximately 117M when accounting non-embedding parameters conforming to~\citet{kaplan2020scaling} practice and 331M in total when following~\citet{hoffmann2022training} practice. Hyperparameter configurations are listed in \Cref{tab:hyper}, and detailed model architecture specifications are provided in \Cref{tab:model}. To ensure a fair comparison by eliminating the impact of batch order variations, we fix the random seed governing the data stream across all experiments. 
+
+% \begin{table}[htbp!]
+% \centering
+% \caption{Model configurations and parameter counts. $d_h$: hidden dimension; $d_f$: feed-forward dimension; $n_l$: number of Transformer layers; $n_h$: number of attention heads; $n_{kv}$: number of key-value heads (for grouped-query attention); Vocab Size: size of tokenizer vocabulary; \#NE params: number of non-embedding parameters (in millions); \#Params: total number of model parameters (in millions).}
+% \label{tab:model}
+% \begin{tabular}{lrrrrrrrrr}
+% \toprule
+% Name & $d_{h}$ & $d_f$ & $n_l$ & $n_h$ & $n_{kv}$ & Vocab Size & \#NE params & \#Params \\
+% \midrule
+% 0.5B & 896 & 4864 & 24 & 14 & 2 & 151936 & 355M & 491M\\
+% 0.3B & 640 & 3328 & 16 & 10 & 2 & 151936 & 117M & 331M\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+% \begin{table}[h!]
+
+% \centering
+
+% \caption{LLM Experiment Settings\label{tab:hyper}}
+
+% \begin{tabular}{ll}
+
+% \toprule
+
+% \textbf{Parameter} & \textbf{Value} \\
+
+% \midrule
+
+% \textbf{Data} & \\
+
+% \quad Sequence Batch Size & 128 \\
+
+% \quad Sequence Length & 4096 \\
+
+% \midrule
+
+% \textbf{Learning Rate} & \\
+
+% \quad Peak Learning Rate & 0.001 \\
+
+% \quad Schedule & Constant \\
+
+% \quad Warmup Steps & 400 \\
+
+% \midrule
+
+% \textbf{Optimizer} & \\
+
+% \quad Optimizer & Adam \\
+
+% \quad Weight Decay & 0.1 \\
+
+% \quad $\beta_1$ & 0.9 \\
+
+% \quad $\beta_2$ & 0.95 \\
+
+% \quad $\epsilon$ & 1e-8 \\
+
+% \quad Gradient Clip & 1.0 \\
+
+% \bottomrule
+
+% \end{tabular}
+
+% \end{table}

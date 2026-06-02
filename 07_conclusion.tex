@@ -1,0 +1,34 @@
+% \section{Conclusion}
+% \label{sec:conclusion}
+% We analyze how training Large Language Models (LLMs) for multiple epochs affects data scaling laws, particularly in the context of one-pass training. By introducing the concept of the effective reuse rate, $E(K, N)$, we show that multi-epoch training leads to a significant reuse of data, with the effective dataset size growing logarithmically with $N$ and saturating to $K$ for large $N$. For power-law Hessian spectrum distributions, this scaling behavior holds, albeit at a different rate before saturation. Our theoretical findings align with recent empirical studies, supporting the idea that multi-epoch training (up to four epochs) leads to negligible changes in test loss compared to training on fresh data at each epoch. These insights highlight the importance of considering both dataset size and distribution when investigating the scaling laws of LLM training and provide a foundation for more accurate modeling of data reuse in future research.
+
+% \vspace*{-.75em}
+\chapter{Conclusion}
+%\vspace*{-.75em}
+\label{sec:conclusion}
+
+% \haodong{rewrite this paragraph according to the abs.}
+
+% By introducing the concept of the effective reuse rate, $E(K, N)$, we show that multi-epoch training leads to a significant reuse of data, with the effective dataset size growing logarithmically with $N$ and saturating to $K$ for large $N$. For power-law Hessian spectrum distributions, this scaling behavior holds, albeit at a different rate before saturation. Our theoretical findings align with recent empirical studies, supporting the idea that multi-epoch training (up to four epochs) leads to negligible changes in test loss compared to training on fresh data at each epoch. These insights highlight the importance of considering both dataset size and distribution when investigating the scaling laws of LLM training and provide a foundation for more accurate modeling of data reuse in future research.
+
+
+% \section{Conclusion}
+In this paper, we characterize how multi-epoch training reshapes data scaling laws through the notion of effective reuse rate $E(K,N)$, defined as the multiplicative factor by which the dataset must grow under one-pass training to achieve the same test loss as $K$-epoch training on $N$ samples. In linear regression with SGD, we prove that when $K$ is small, $E(K,N)\approx K$; as $K$ grows, $E(K,N)$ plateaus at a value of order $\Theta(\log N)$ under strong convexity and at a power of $N$ under a data distribution with power-law structure. Therefore, repeating data is not equivalent to scaling by a constant independent of $N$; larger datasets can be repeated more before returns diminish. 
+
+Several directions remain open for future study. (i) Our analysis is limited to the linear model, and it would be interesting to extend the framework to more complex and realistic settings, such as neural networks with feature learning. (ii) Our work focuses on reusing the whole dataset with multiple epochs. However, to fully explore the potential of data reuse, one can consider a more efficient and heuristic approach to repeating data, such as data mixing, curriculum learning, or reusing only high-quality data. (iii) Technically, our main results rely on strong convexity. In the non‑strongly convex regime, we provide a solvable case with a Zipf‑law data distribution. It would be interesting to generalize these proof ideas to general non‑strongly convex linear regression.
+
+
+% A key question is whether there are realistic scenarios where a similarly defined $E(K,N) > K$, i.e., where multi‑epoch reuse outperforms proportional data growth.
+
+% These results explain why a few epochs can mimic fresh data in some regimes while showing that the break-even point depends on both dataset size and distribution. Our analysis also yields the optimal learning rate and tight loss approximations for multi-epoch SGD. Practically, our results call for tuning epochs and learning rate jointly with $N$, and for modeling $E(K,N)$ as a function of $N$, not just $K$.
+
+%\section*{Acknowledgement}
+
+% \paragraph{Conclusion.}
+% We introduce the effective reuse rate \(E(K,N)\) to quantify multi‑epoch LLM training, showing that data reuse grows like \(\log N\) and saturates at \(K\), even under power‑law Hessian spectra.  Our theory matches empirical findings that up to four epochs yield negligible test‑loss differences versus fresh data.  These insights underscore the roles of dataset size and distribution in LLM scaling laws and pave the way for precise data‑reuse models.
+% % \vspace{-0.75em}
+% We have introduced the effective reuse rate \(E(K,N)\) to rigorously compare multi‐epoch and one‐pass LLM training, showing that (i) for strongly convex problems \(E(K,N)\approx \min\{K,\,\Theta(\log N)\}\), and (ii) under Zipf-distributed distribution with power‐law Hessian spectra, \(E(K,N)\) follows the same qualitative form with a modified saturation point with respect to $N$.  These results explain why empirical studies report diminishing benefit beyond four epochs (\(E(K,N)\approx K\) for \(K\le4\)) and highlight the role of dataset size in scaling laws, suggesting that in LLM pre-training, a larger dataset can be repeated more. We hope this theory offers a principled foundation for modeling data reuse in future LLM research.
+
+
+\chapter{Acknowledgement}
+We would like to thank Licong Lin, Huaqing Zhang, Jingfeng Wu, Kaiyue Wen, and Jingzhao Zhang for their insightful comments and feedback. This work is supported by the National Natural Science Foundation of China under Grant Number 62495062.

@@ -1,0 +1,29 @@
+\begin{cabstract}
+    大语言模型的数据标度律通常是在海量语料的一遍训练设定下研究的，而当数据受限、同一数据集需要被重复训练多轮时，相应的标度规律仍缺乏系统理解。
+    本文在线性回归框架下，从理论上分析多轮训练如何改变数据标度律。
+    具体而言，我们研究如下问题：若在规模为 $N$ 的数据集上训练 $K$ 轮，为了在一遍训练中达到相同的测试损失，需要将数据集扩大到多大？
+    为刻画这一现象，本文定义数据的\textit{有效复用率} $E(K,N)$，即一遍训练下为达到与 $K$ 轮训练相同测试损失所需的数据规模相对于原数据规模的倍数。
+    我们精确刻画了在线性回归中使用随机梯度下降时 $E(K,N)$ 的标度行为，包括强凸情形和 Zipf 分布数据情形。
+    当 $K$ 较小时，我们证明 $E(K,N)\approx K$，表明每增加一轮训练都近似带来线性收益；随着 $K$ 增大，$E(K,N)$ 会在一个依赖问题且随 $N$ 增长的水平上饱和，例如强凸情形下饱和量级为 $\Theta(\log N)$。
+    这说明更大的数据集可以在边际收益消失之前被重复训练更多次。
+    这些理论结果指出，近期关于多轮训练标度律的实证研究中忽略了一个重要因素：有效复用率不仅依赖训练轮数，也依赖数据规模和数据分布。
+    结合进一步的大语言模型实验验证，本文结果表明，在研究含数据复用的标度律时，有必要显式建模数据规模和分布的共同影响。
+\end{cabstract}
+
+\begin{eabstract}
+    %While the scaling laws of large language models (LLMs) are widely studied for one-pass training over large corpora,
+    While data scaling laws of large language models (LLMs) have been widely examined in the one-pass regime with massive corpora,
+    their form under limited data and repeated epochs remains largely unexplored.
+    %Large Language Model (LLM) training often processes vast text corpora in a single pass, whose test loss during this training process is captured by an underlying data scaling law.
+    %However, this scaling remains underexplored when we run out of data (i.e., multi-epoch scaling).
+    This paper presents a theoretical analysis of how a common workaround, training for multiple epochs on the same dataset, reshapes the data scaling laws in linear regression.
+    Concretely, we ask: to match the performance of training on a dataset of size $N$ for $K$ epochs, how much larger must a dataset be if the model is trained for only one pass?
+    We quantify this using the \textit{effective reuse rate} of the data, $E(K, N)$, which we define as the multiplicative factor by which the dataset must grow under one-pass training to achieve the same test loss as $K$-epoch training.
+    Our analysis precisely characterizes the scaling behavior of $E(K, N)$ for SGD in linear regression under either strong convexity or Zipf-distributed data: (1) When $K$ is small, we prove that $E(K, N) \approx K$, indicating that every new epoch yields a linear gain; (2) As $K$ increases, $E(K, N)$ plateaus at a problem-dependent value that grows with $N$ ($\Theta(\log N)$ for the strongly-convex case), implying that larger datasets can be repeated more times before the marginal benefit vanishes.
+    These theoretical findings point out a neglected factor in a recent empirical study by \citet{muennighoff2023scaling}, which claimed that training LLMs for up to $4$ epochs results in negligible loss differences compared to using fresh data at each step, \textit{i.e.}, $E(K, N) \approx K$ for $K \le 4$ in our notation. 
+    Supported by further empirical validation with LLMs,
+    our results reveal that the maximum $K$ value for which $E(K, N) \approx K$ in fact depends on the data size and distribution, 
+    and underscore the need to explicitly model both factors in future studies of scaling laws with data reuse.
+\end{eabstract}
+
+% vim:ts=4:sw=4
